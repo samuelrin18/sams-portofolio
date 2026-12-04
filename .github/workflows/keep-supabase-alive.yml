@@ -1,0 +1,26 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # Berjalan otomatis setiap 3 hari sekali pada pukul 08:00 UTC (15:00 WIB)
+    - cron: '0 8 */3 * *'
+  # Memungkinkan Anda menekan tombol "Run workflow" secara manual di GitHub untuk mengetes
+  workflow_dispatch:
+
+jobs:
+  ping-database:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Health Endpoint
+        run: |
+          RESPONSE=$(curl -s -w "\n%{http_code}" https://sams-portofolio.vercel.app)
+          HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
+          BODY=$(echo "$RESPONSE" | sed '$d')
+          
+          echo "Response: $BODY"
+          echo "HTTP Status: $HTTP_CODE"
+          
+          if [ "$HTTP_CODE" -ne 200 ]; then
+            echo "Ping gagal!"
+            exit 1
+          fi
