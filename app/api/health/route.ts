@@ -1,12 +1,9 @@
 import { supabase } from '@/lib/supabase';
 import { NextResponse } from 'next/server';
 
-// Memaksa endpoint ini selalu mengeksekusi kueri ke Supabase (tanpa cache)
-export const dynamic = 'force-dynamic';
-
 export async function GET() {
   try {
-    // Kueri SELECT ringan ke tabel profiles
+    // Kueri SELECT ringan ke tabel profiles (otomatis dinamis tanpa cache)
     const { error } = await supabase
       .from('profiles')
       .select('id')
