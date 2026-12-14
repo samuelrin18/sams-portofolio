@@ -1,9 +1,11 @@
 import { supabase } from '@/lib/supabase';
 import { Technicalskill } from '@/types/technicalskill';
+import { unstable_cache } from 'next/cache';
 
 export class SkillRepository {
-  static async findAll(): Promise<Technicalskill[]> {
-    'use cache';
+  static findAll = unstable_cache(
+  async (): Promise<Technicalskill[]> => {
+    // 'use cache';
 
     const { data, error } = await supabase
       .from('skills')
@@ -16,5 +18,10 @@ export class SkillRepository {
     }
 
     return data as Technicalskill[];
-  }
+  },
+   ['technical-all'], // Kunci unik cache
+    { revalidate: 3600 } // Cache berlaku 1 jam (3600 detik)
+  )
+  
 }
+
