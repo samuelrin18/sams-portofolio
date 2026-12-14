@@ -5,6 +5,7 @@ import {
   ArrowUpRight} from "lucide-react";
 
 import { ProfileRepository } from "@/repositories/profile.repository";
+import DownloadCvButton from '@/components/DownloadCvButton';
 
 export default async function Hero() {
   const profile = await ProfileRepository.getProfile();
@@ -33,15 +34,17 @@ export default async function Hero() {
       <div className="mt-10 flex flex-wrap items-center gap-4">
         
         {profile.resumeUrl && (
-        <a
-          href={profile.resumeUrl}
-          download
-          className="flex items-center gap-2 rounded-lg bg-cyan-400 px-6 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300"
-        >
-          Download CV
-          <ArrowDown size={18} />
+        // <a
+        //   href={profile.resumeUrl}
+        //   download
+        //   className="flex items-center gap-2 rounded-lg bg-cyan-400 px-6 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300"
+        // >
+        //   Download CV
+        //   <ArrowDown size={18} />
 
-        </a>
+        // </a>
+            <DownloadCvButton resumeUrl={profile.resumeUrl} fileName="CV_Samuel.pdf" />
+
       )}
 
         <Link
